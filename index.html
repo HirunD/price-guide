@@ -471,8 +471,6 @@ const CONFIG = {
     EXTRAS: [
         { id: 'payments',    name: 'Online payments / deposits', note: 'They apply with their BR. We help.', max: 1,
           LKR: { setup: 50000, monthly: 0 },    USD: { setup: 150, monthly: 0 } },
-        { id: 'reminders',   name: 'WhatsApp / SMS reminders', max: 1,
-          LKR: { setup: 25000, monthly: 3000 }, USD: { setup: 75,  monthly: 10 } },
         { id: 'memberships', name: 'Memberships / prepaid packages', max: 1,
           LKR: { setup: 40000, monthly: 0 },    USD: { setup: 100, monthly: 0 } },
         { id: 'tournaments', name: 'Tournaments / leagues', max: 1,
@@ -500,7 +498,7 @@ const CONFIG = {
         { id: 'manage',     tier: 'essential', name: 'Booking management',       say: 'See, edit and cancel every booking in one place.' },
         { id: 'prices',     tier: 'essential', name: 'Prices and opening hours', say: 'Different prices and hours for each court. Off-peak pricing.' },
         { id: 'dashboard',  tier: 'essential', name: 'Owner dashboard',          say: "Today's bookings and courts in use, at a glance." },
-        { id: 'income',     tier: 'business',  name: 'Income tracking',          say: 'Income by day, week and month. Cash and payments recorded for each booking.' },
+        { id: 'income',     tier: 'essential', name: 'Income tracking',          say: 'Income by day, week and month. Cash and payments recorded for each booking.' },
         { id: 'insights',   tier: 'business',  name: 'Business insights',        say: 'Busiest and quietest hours, busiest days, most popular courts, regular players.' },
         { id: 'staff',      tier: 'business',  name: 'Staff logins',             say: 'Staff get their own access. The owner sees everything.' },
         { id: 'qr',         tier: 'business',  name: 'QR check-in',              say: 'Every player gets a QR code. Check in a team in seconds.' },

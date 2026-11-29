@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07060B">
+<title>Nico Labs Price Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%230D0B14' stroke='%23FFB3E3' stroke-width='2.5'/%3E%3Cpath d='M22 43V21l20 22V21' fill='none' stroke='%23A9F5FF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Theme tokens, taken from the Nico Labs site (nicolabslk.github.io/nicolabslk/site.css) */
+:root {
+    --bg: #07060B;
+    --bg-2: #0D0B14;
+    --glass: rgba(255, 255, 255, 0.035);
+    --glass-2: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --text: #EEEAF6;
+    --text-2: #CBC5DD;
+    --muted: #A29CB8;
+    --cyan: #6AF0FF;
+    --pink: #FF8AD4;
+    --gold: #F3CB7A;
+    --violet: #9B7BFF;
+    --wa: #25D366;
+    --iri: linear-gradient(100deg, #E6ECFF 0%, #FFB3E3 20%, #A9F5FF 42%, #FFF0C2 60%, #C6B5FF 80%, #E6ECFF 100%);
+    --chrome: linear-gradient(180deg, #FFFFFF 0%, #DCDDEE 34%, #A6A2C2 50%, #F1EFFF 58%, #BDB9D9 100%);
+    --display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+    --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --gutter: 16px;
+    --r: 18px;
+    --tap: 52px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; min-height: 100vh;
+    background:
+        radial-gradient(80% 40% at 50% 0%, rgba(155, 123, 255, .16), transparent 70%),
+        radial-gradient(50% 30% at 10% 30%, rgba(255, 138, 212, .06), transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 96px;
+}
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--pink); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter); }
+
+.chrome {
+    background-image: var(--iri), var(--chrome);
+    background-size: 220% 100%, 100% 100%;
+    background-blend-mode: multiply;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    animation: shimmer 9s ease-in-out infinite alternate;
+}
+@keyframes shimmer { from { background-position: 0% 0, 0 0; } to { background-position: 100% 0, 0 0; } }
+.micro { font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.top {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 6, 11, .78);
+    backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+}
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand b { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.brand small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.view-toggle {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+    background: rgba(20, 17, 30, .7); border: 1px solid var(--line-2);
+    font-size: 14px; font-weight: 500;
+}
+.view-toggle svg { width: 20px; height: 20px; }
+.view-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.rep-row { display: flex; align-items: center; gap: 10px; padding: 10px 0 12px; }
+.rep-row label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.rep-row input { min-height: 40px; padding: 8px 12px; font-size: 15px; }
+
+/* Intro */
+.intro { padding: 28px 0 8px; }
+.intro h1 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 9vw, 44px); line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; }
+.intro p { margin-top: 10px; color: var(--text-2); }
+
+/* Step cards */
+.step {
+    position: relative; margin-top: 18px; padding: 22px 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .015));
+    border: 1px solid var(--line); border-radius: var(--r);
+}
+.step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.step-num { font-family: var(--display); font-size: 13px; color: var(--muted); letter-spacing: .15em; }
+.step h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.step-hint { margin: -8px 0 14px; font-size: 14px; color: var(--muted); }
+
+/* Big option cards (radios / checkboxes) */
+.opts { display: grid; gap: 10px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt > span {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    min-height: var(--tap); padding: 12px 14px; height: 100%;
+    border: 1px solid var(--line-2); border-radius: 12px; background: rgba(7, 6, 11, .5);
+    transition: border-color .2s ease, background .2s ease;
+}
+.opt b { font-weight: 500; font-size: 16px; }
+.opt small { font-size: 13.5px; color: var(--text-2); line-height: 1.4; }
+.opt input:checked + span { border-color: var(--cyan); background: rgba(106, 240, 255, .08); box-shadow: 0 0 0 1px var(--cyan) inset; }
+.opt input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* Checkbox rows */
+.check > span { flex-direction: row; align-items: flex-start; gap: 12px; }
+.box {
+    flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px;
+    border: 1.5px solid var(--line-2); display: grid; place-items: center;
+    transition: background .2s ease, border-color .2s ease;
+}
+.box svg { width: 14px; height: 14px; opacity: 0; color: #120F1C; }
+.check input:checked + span .box { background: var(--iri); border-color: transparent; }
+.check input:checked + span .box svg { opacity: 1; }
+.check .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.check .name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.tier { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.tier.business { background: rgba(106, 240, 255, .14); color: var(--cyan); }
+.tier.advanced { background: rgba(255, 138, 212, .16); color: var(--pink); }
+.tier.essential { background: rgba(243, 203, 122, .14); color: var(--gold); }
+
+.included { display: grid; gap: 10px; margin-bottom: 18px; padding: 14px; border-radius: 12px; background: rgba(243, 203, 122, .05); border: 1px solid rgba(243, 203, 122, .18); }
+.included .micro { color: var(--gold); }
+.included li { display: flex; gap: 10px; align-items: flex-start; }
+.included li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--gold); }
+.included li b { font-weight: 500; }
+.included li small { display: block; font-size: 13.5px; color: var(--text-2); }
+
+/* Fields */
+.fields { display: grid; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label, .label { font-size: 14px; color: var(--text-2); }
+input[type="text"], input[type="tel"], input[type="number"], textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--text);
+    background: rgba(7, 6, 11, .7);
+    border: 1px solid var(--line-2); border-radius: 10px;
+    padding: 13px 14px; min-height: var(--tap);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+input::placeholder, textarea::placeholder { color: #8A84A0; }
+input:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(106, 240, 255, .12); }
+input.invalid { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 138, 212, .15); }
+textarea { resize: vertical; min-height: 84px; }
+
+.stepper { display: grid; grid-template-columns: var(--tap) 1fr var(--tap); border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: rgba(7, 6, 11, .7); }
+.stepper button { border: 0; background: var(--glass-2); font-size: 22px; cursor: pointer; min-height: var(--tap); }
+.stepper button:active { background: rgba(106, 240, 255, .15); }
+.stepper input { border: 0; border-radius: 0; text-align: center; font-size: 18px; font-weight: 500; background: transparent; -moz-appearance: textfield; appearance: textfield; padding: 0; }
+.stepper input:focus { box-shadow: none; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 15px; color: var(--text-2); transition: all .2s ease; }
+.chips input:checked + span { background: var(--iri); color: #120F1C; border-color: transparent; font-weight: 500; }
+.chips input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.extra-qty { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(7, 6, 11, .5); }
+.extra-qty .stepper { width: 150px; flex: none; }
+.auto-note { font-size: 13.5px; color: var(--muted); padding: 2px 2px 0; }
+.auto-note b { color: var(--text-2); font-weight: 500; }
+
+/* Result */
+.result {
+    margin-top: 18px; padding: 26px 18px 22px; border-radius: var(--r); position: relative; overflow: hidden;
+    background: radial-gradient(90% 60% at 50% 0%, rgba(155, 123, 255, .18), transparent 70%), rgba(13, 11, 20, .9);
+    border: 1px solid var(--line-2);
+}
+.result::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: var(--iri); }
+.say-label { font-size: 15px; color: var(--text-2); }
+.say { font-family: var(--sans); font-weight: 500; font-size: clamp(36px, 11vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin-top: 4px; }
+.say-sub { font-size: 15px; color: var(--text-2); margin-top: 2px; }
+.monthly { font-size: 24px; font-weight: 500; margin-top: 12px; letter-spacing: -0.01em; }
+.monthly small { font-size: 15px; font-weight: 400; color: var(--text-2); }
+.pkg-line { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: var(--text-2); }
+.custom-flag { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(243, 203, 122, .1); color: var(--gold); font-size: 14.5px; font-weight: 500; }
+.custom-flag[hidden] { display: none; }
+
+details.breakdown { margin-top: 18px; border-top: 1px solid var(--line); }
+details.breakdown summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); cursor: pointer; list-style: none; font-size: 15px; font-weight: 500; }
+details.breakdown summary::-webkit-details-marker { display: none; }
+details.breakdown summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); }
+details.breakdown[open] summary::after { content: "−"; }
+.lines { display: grid; gap: 0; font-size: 14.5px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.lines li span:first-child { color: var(--text-2); }
+.lines li span:last-child { text-align: right; white-space: nowrap; }
+.lines li.total { border-bottom: 0; font-weight: 600; }
+.lines li.total span:first-child { color: var(--text); }
+.lines li.sub { border-bottom-style: solid; }
+.lines .mo { display: block; font-size: 12.5px; color: var(--muted); }
+
+.rep-box { margin-top: 18px; padding: 16px; border-radius: 12px; background: rgba(243, 203, 122, .07); border: 1px solid rgba(243, 203, 122, .3); }
+.rep-box h3 { font-size: 16px; font-weight: 600; color: var(--gold); margin-bottom: 8px; }
+.rep-box p { font-size: 15px; color: var(--text-2); margin-top: 6px; }
+.rep-box p b { color: var(--text); }
+.rep-box .fine { font-size: 13.5px; color: var(--muted); }
+
+.disclaimer { margin-top: 18px; font-size: 13.5px; font-style: italic; color: var(--muted); }
+.domain-note { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+
+.send { margin-top: 18px; }
+.btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    min-height: 58px; padding: 14px 20px; border: 0; border-radius: 12px; cursor: pointer;
+    font: 600 17px/1.2 var(--sans); text-align: center;
+    transition: transform .15s ease, filter .2s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn-wa { background: var(--wa); color: #06210F; box-shadow: 0 12px 36px -14px rgba(37, 211, 102, .7); }
+.btn-wa svg { width: 24px; height: 24px; flex: none; }
+.send-note { margin-top: 10px; font-size: 14px; color: var(--text-2); text-align: center; }
+.form-error { margin-top: 10px; color: var(--pink); font-size: 14.5px; text-align: center; }
+.form-error:empty { display: none; }
+
+.btn-ghost { background: transparent; border: 1px solid var(--line-2); color: var(--text-2); font-weight: 500; font-size: 15px; min-height: 50px; }
+.restart { margin-top: 22px; }
+.foot { margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Rep / client view */
+body.client-view .rep-only { display: none !important; }
+.rep-banner { margin-bottom: 14px; padding: 8px 12px; border-radius: 8px; font-size: 13px; background: rgba(243, 203, 122, .12); color: var(--gold); }
+
+/* Sticky price bar */
+.bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(13, 11, 20, .92);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line-2);
+    transition: transform .25s ease, opacity .25s ease;
+}
+.bar.hide { transform: translateY(110%); opacity: 0; pointer-events: none; }
+.bar-inner { max-width: 608px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bar-price { min-width: 0; }
+.bar-price small { display: block; font-size: 12px; color: var(--muted); }
+.bar-price b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-price span { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.bar .btn { width: auto; flex: none; min-height: 50px; padding: 0 18px; font-size: 15px; background: var(--iri); color: #120F1C; }
+
+@media (min-width: 560px) {
+    .step, .result { padding: 26px 24px; }
+}
+@media (max-width: 379px) {
+    .brand small { display: none; }
+    .field-row { grid-template-columns: 1fr; }
+    .view-toggle { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="client-view">
+
+<header class="top">
+    <div class="wrap">
+        <div class="top-inner">
+            <div class="brand">
+                <!-- Nico Labs mark (assets/mark.svg from the main site) -->
+                <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="nlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6ECFF"/><stop offset=".35" stop-color="#FFB3E3"/><stop offset=".65" stop-color="#A9F5FF"/><stop offset="1" stop-color="#FFF0C2"/></linearGradient></defs><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#0D0B14" stroke="url(#nlg)" stroke-width="2.5"/><path d="M22 43V21l20 22V21" fill="none" stroke="url(#nlg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div><b>Nico Labs</b><small>Price guide</small></div>
+            </div>
+            <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false">
+                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+                <span id="viewLabel">Client view</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="rep-row">
+        <label for="repName">Your name</label>
+        <input type="text" id="repName" name="rep" autocomplete="name" placeholder="Rep name (asked once)">
+    </div>
+
+    <section class="intro">
+        <h1><span class="chrome">Price guide</span></h1>
+        <p>Tick what the business needs. Get a rough price to say out loud. Send the lead to Hirun.</p>
+    </section>
+
+    <form id="form" autocomplete="off" onsubmit="return false">
+        <!-- 1. Market -->
+        <section class="step" aria-labelledby="h-market">
+            <div class="step-head"><span class="step-num">01</span><h2 id="h-market">Market</h2></div>
+            <div class="opts two" role="radiogroup" aria-labelledby="h-market">
+                <label class="opt"><input type="radio" name="market" value="LKR"><span><b>Sri Lanka</b><small>Prices in LKR</small></span></label>
+                <label class="opt"><input type="radio" name="market" value="USD"><span><b>International</b><small>Prices in USD</small></span></label>
+            </div>
+        </section>
+
+        <!-- 2. Business type -->
+        <section class="step" aria-labelledby="h-type">
+            <div class="step-head"><span class="step-num">02</span><h2 id="h-type">Business type</h2></div>
+            <div class="opts two" role="radiogroup" aria-labelledby="h-type" id="typeOpts"></div>
+        </section>
+
+        <!-- 3. Details -->
+        <section class="step" aria-labelledby="h-details">
+            <div class="step-head"><span class="step-num">03</span><h2 id="h-details">Business details</h2></div>
+            <div class="fields">
+                <div class="field"><label for="bizName">Business name</label><input type="text" id="bizName" name="bizName" placeholder="e.g. Galle Futsal Arena"></div>
+                <div class="field-row">
+                    <div class="field"><label for="owner">Owner name</label><input type="text" id="owner" name="owner"></div>
+                    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" inputmode="tel" placeholder="07X XXX XXXX"></div>
+                </div>
+                <div class="field"><label for="city">Area / city</label><input type="text" id="city" name="city"></div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="courts" id="courtsLabel">Number of courts</label>
+                        <div class="stepper"><button type="button" data-step="courts" data-d="-1" aria-label="Less">−</button><input type="number" id="courts" name="courts" min="0" max="200" inputmode="numeric"><button type="button" data-step="courts" data-d="1" aria-label="More">+</button></div>
+                    </div>
+                    <div class="field">
+                        <label for="locations">Number of locations</label>
+                        <div class="stepper"><button type="button" data-step="locations" data-d="-1" aria-label="Fewer">−</button><input type="number" id="locations" name="locations" min="1" max="50" inputmode="numeric"><button type="button" data-step="locations" data-d="1" aria-label="More">+</button></div>
+                    </div>
+                </div>
+                <div class="field">
+                    <span class="label" id="h-booking">How do they take bookings today?</span>
+                    <div class="chips" role="group" aria-labelledby="h-booking" id="bookingOpts"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Features -->
+        <section class="step" aria-labelledby="h-features">
+            <div class="step-head"><span class="step-num">04</span><h2 id="h-features">Features</h2></div>
+            <div class="included">
+                <span class="micro">Always included</span>
+                <ul id="includedList"></ul>
+            </div>
+            <p class="step-hint">Tick anything else they need. The package is picked for you.</p>
+            <div class="opts" id="featureOpts"></div>
+        </section>
+
+        <!-- 5. Extras -->
+        <section class="step" aria-labelledby="h-extras">
+            <div class="step-head"><span class="step-num">05</span><h2 id="h-extras">Extras</h2></div>
+            <div class="opts" id="extraOpts"></div>
+            <p class="auto-note" id="autoNote"></p>
+            <div class="field" style="margin-top:14px">
+                <label for="custom">Something else? <span style="color:var(--muted)">(Hirun will price it)</span></label>
+                <textarea id="custom" name="custom" placeholder="Anything unusual they asked for"></textarea>
+            </div>
+        </section>
+
+        <!-- 6. Complexity -->
+        <section class="step" aria-labelledby="h-cx">
+            <div class="step-head"><span class="step-num">06</span><h2 id="h-cx">How complicated is it?</h2></div>
+            <div class="opts" role="radiogroup" aria-labelledby="h-cx" id="cxOpts"></div>
+        </section>
+    </form>
+
+    <!-- 7. Result -->
+    <section class="result" id="result" aria-labelledby="h-result" aria-live="polite">
+        <p class="rep-banner rep-only">Rep view. Switch to client view before showing the owner.</p>
+        <h2 class="say-label" id="h-result">Say around</h2>
+        <div class="say"><span class="chrome" id="rSay">—</span></div>
+        <p class="say-sub">one-time setup</p>
+        <p class="monthly">+ <span id="rMonthly">—</span> <small>/ month</small></p>
+        <p class="pkg-line">Package: <b id="rPkg">—</b></p>
+        <p class="custom-flag" id="rCustom" hidden>Plus custom work. Hirun will price this.</p>
+
+        <details class="breakdown" id="breakdown">
+            <summary>What's in this price</summary>
+            <ul class="lines" id="rLines"></ul>
+        </details>
+
+        <div class="rep-box rep-only">
+            <h3>Your commission: <span id="cRate">50%</span> of the final setup price</h3>
+            <p>If it closes at <span id="cQuote"></span> → <b>you earn <span id="cQuoteEarn"></span></b></p>
+            <p>Hirun can't go below <span id="cFloor"></span> → <b>at least <span id="cFloorEarn"></span></b></p>
+            <p class="fine">You don't earn commission on the monthly fee.</p>
+        </div>
+
+        <p class="disclaimer">Rough estimate. The final price is confirmed by Nico Labs after a quick call.</p>
+        <p class="domain-note">A premium domain name, if they want one, is paid separately.</p>
+
+        <div class="send">
+            <button type="button" class="btn btn-wa" id="sendBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.8l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>
+                Send to Nico Labs on WhatsApp
+            </button>
+            <p class="form-error" id="sendError" role="alert"></p>
+            <p class="send-note">Send this as soon as you've spoken to them, so the lead is registered to you.</p>
+        </div>
+
+        <button type="button" class="btn btn-ghost restart" id="restartBtn">Start over</button>
+    </section>
+
+    <p class="foot">Nico Labs · Galle, Sri Lanka</p>
+</main>
+
+<div class="bar" id="bar">
+    <div class="bar-inner">
+        <div class="bar-price">
+            <small>Say around</small>
+            <b id="bSay">—</b>
+            <span>+ <span id="bMonthly">—</span> / month</span>
+        </div>
+        <button type="button" class="btn" id="seePrice">See price</button>
+    </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG: ALL PRICES LIVE HERE. Edit a number, commit, done.
+   - Money values are whole numbers.
+   - Each price has an LKR (Sri Lanka) and a USD (International) value.
+   ===================================================================== */
+const CONFIG = {
+    // How much above the minimum the rep quotes (0.20 = 20%). Gives room to bargain.
+    QUOTE_MARKUP: 0.20,
+
+    // Setup prices are rounded UP to these steps.
+    ROUNDING: { LKR: 5000, USD: 10 },
+
+    // Rep commission as a share of the final setup price (0.5 = 50%).
+    COMMISSION_RATE: 0.5,
+
+    // Hirun's WhatsApp number (country code, no + or spaces).
+    WHATSAPP_NUMBER: '94768088170',
+
+    // ---- Packages ------------------------------------------------------
+    // The package is picked automatically: highest tier of any ticked
+    // feature, and more than one location means Advanced.
+    PACKAGES: {
+        essential: { name: 'Essential', includedCourts: 3,  includedLocations: 1,
+                     LKR: { setup: 150000, monthly: 10000 }, USD: { setup: 299, monthly: 39 } },
+        business:  { name: 'Business',  includedCourts: 8,  includedLocations: 1,
+                     LKR: { setup: 250000, monthly: 15000 }, USD: { setup: 499, monthly: 69 } },
+        advanced:  { name: 'Advanced',  includedCourts: 15, includedLocations: 3,
+                     LKR: { setup: 400000, monthly: 25000 }, USD: { setup: 799, monthly: 119 } },
+    },
+
+    // ---- Courts and locations beyond what the package includes ---------
+    EXTRA_COURT:    { LKR: { setup: 10000, monthly: 1000 }, USD: { setup: 25,  monthly: 3 } },   // per court / station / table
+    EXTRA_LOCATION: { LKR: { setup: 75000, monthly: 5000 }, USD: { setup: 199, monthly: 19 } },  // per location
+
+    // ---- Extras (add-ons). PLACEHOLDER PRICES. -------------------------
+    // max: 1 = a tick box. max > 1 = a number picker (price is per unit).
+    EXTRAS: [
+        { id: 'payments',    name: 'Online payments / deposits', note: 'They apply with their BR. We help.', max: 1,
+          LKR: { setup: 50000, monthly: 0 },    USD: { setup: 150, monthly: 0 } },
+        { id: 'reminders',   name: 'WhatsApp / SMS reminders', max: 1,
+          LKR: { setup: 25000, monthly: 3000 }, USD: { setup: 75,  monthly: 10 } },
+        { id: 'memberships', name: 'Memberships / prepaid packages', max: 1,
+          LKR: { setup: 40000, monthly: 0 },    USD: { setup: 100, monthly: 0 } },
+        { id: 'tournaments', name: 'Tournaments / leagues', max: 1,
+          LKR: { setup: 40000, monthly: 0 },    USD: { setup: 100, monthly: 0 } },
+        { id: 'coaching',    name: 'Coaching sessions / classes', max: 1,
+          LKR: { setup: 30000, monthly: 0 },    USD: { setup: 75,  monthly: 0 } },
+        { id: 'language',    name: 'Sinhala or Tamil language', note: 'Per language.', max: 2,
+          LKR: { setup: 30000, monthly: 0 },    USD: { setup: 75,  monthly: 0 } },
+        { id: 'migration',   name: 'Move data from their old system', max: 1,
+          LKR: { setup: 25000, monthly: 0 },    USD: { setup: 75,  monthly: 0 } },
+    ],
+
+    // ---- Complexity (multiplies the SETUP price only) ------------------
+    COMPLEXITY: {
+        simple:  { name: 'Simple',  multiplier: 1.00, guide: 'Standard bookings, a few courts, nothing unusual' },
+        normal:  { name: 'Normal',  multiplier: 1.15, guide: 'Peak/off-peak or member prices, a few staff, some special rules' },
+        complex: { name: 'Complex', multiplier: 1.30, guide: 'Unusual way of working, links to other systems, lots of custom rules' },
+    },
+
+    // ---- Features. tier = the package it needs. ------------------------
+    FEATURES: [
+        { id: 'website',    tier: 'essential', name: 'Booking website',          say: 'Your own branded site. Players see free slots and book from their phone.' },
+        { id: 'live',       tier: 'essential', name: 'Live availability',        say: 'Every court, every day, booked or free. No more "sorry, that time\'s taken."' },
+        { id: 'whatsapp',   tier: 'essential', name: 'WhatsApp booking',         say: 'Players tap "Book" and WhatsApp opens with the message already written.' },
+        { id: 'manage',     tier: 'essential', name: 'Booking management',       say: 'See, edit and cancel every booking in one place.' },
+        { id: 'prices',     tier: 'essential', name: 'Prices and opening hours', say: 'Different prices and hours for each court. Off-peak pricing.' },
+        { id: 'dashboard',  tier: 'essential', name: 'Owner dashboard',          say: "Today's bookings and courts in use, at a glance." },
+        { id: 'income',     tier: 'business',  name: 'Income tracking',          say: 'Income by day, week and month. Cash and payments recorded for each booking.' },
+        { id: 'insights',   tier: 'business',  name: 'Business insights',        say: 'Busiest and quietest hours, busiest days, most popular courts, regular players.' },
+        { id: 'staff',      tier: 'business',  name: 'Staff logins',             say: 'Staff get their own access. The owner sees everything.' },
+        { id: 'qr',         tier: 'business',  name: 'QR check-in',              say: 'Every player gets a QR code. Check in a team in seconds.' },
+        { id: 'workflows',  tier: 'advanced',  name: 'Custom workflows',         say: 'Anything unusual about how they run things.' },
+    ],
+};
+/* ======================= END OF CONFIG ============================== */
+
+const TIERS = ['essential', 'business', 'advanced'];
+
+// Round up to the step. Rounds to cents first so float noise (e.g. 180000.0000001) can't bump a step.
+function roundUp(x, step) {
+    const clean = Math.round(x * 100) / 100;
+    return Math.ceil(clean / step) * step;
+}
+
+/**
+ * Pure price calculation. No DOM access.
+ * state: { market: 'LKR'|'USD', courts, locations, features: [ids], extras: {id: qty}, complexity: 'simple'|'normal'|'complex', custom }
+ * Try in the console: NL.calc({ market: 'LKR', courts: 5, locations: 1 })
+ */
+function calc(state) {
+    state = state || {};
+    const cur = state.market === 'USD' ? 'USD' : 'LKR';
+    const courts = Math.max(0, Math.floor(Number(state.courts) || 0));
+    const locations = Math.max(1, Math.floor(Number(state.locations) || 1));
+    const features = Array.isArray(state.features) ? state.features : [];
+    const extrasState = state.extras || {};
+
+    // Package: highest tier of any ticked feature; >1 location means Advanced.
+    let tierIdx = 0;
+    features.forEach(id => {
+        const f = CONFIG.FEATURES.find(x => x.id === id);
+        if (f) tierIdx = Math.max(tierIdx, TIERS.indexOf(f.tier));
+    });
+    if (locations > 1) tierIdx = TIERS.indexOf('advanced');
+    const pkgKey = TIERS[tierIdx];
+    const pkg = CONFIG.PACKAGES[pkgKey];
+
+    const lines = [{ key: 'package', label: pkg.name + ' package', qty: 1, setup: pkg[cur].setup, monthly: pkg[cur].monthly }];
+
+    CONFIG.EXTRAS.forEach(x => {
+        const qty = Math.min(x.max, Math.max(0, Math.floor(Number(extrasState[x.id]) || 0)));
+        if (qty > 0) lines.push({ key: x.id, label: x.name + (qty > 1 ? ' × ' + qty : ''), qty, setup: x[cur].setup * qty, monthly: x[cur].monthly * qty });
+    });
+
+    const extraCourts = Math.max(0, courts - pkg.includedCourts);
+    const extraLocations = Math.max(0, locations - pkg.includedLocations);
+    if (extraCourts > 0) lines.push({ key: 'extraCourts', label: 'Extra courts × ' + extraCourts, qty: extraCourts,
+        setup: extraCourts * CONFIG.EXTRA_COURT[cur].setup, monthly: extraCourts * CONFIG.EXTRA_COURT[cur].monthly });
+    if (extraLocations > 0) lines.push({ key: 'extraLocations', label: 'Extra locations × ' + extraLocations, qty: extraLocations,
+        setup: extraLocations * CONFIG.EXTRA_LOCATION[cur].setup, monthly: extraLocations * CONFIG.EXTRA_LOCATION[cur].monthly });
+
+    const cxKey = CONFIG.COMPLEXITY[state.complexity] ? state.complexity : 'simple';
+    const cx = CONFIG.COMPLEXITY[cxKey];
+
+    const subtotalSetup = lines.reduce((s, l) => s + l.setup, 0);
+    const rawFloor = subtotalSetup * cx.multiplier;
+    const step = CONFIG.ROUNDING[cur];
+    const quoteSetup = roundUp(rawFloor * (1 + CONFIG.QUOTE_MARKUP), step);
+    const floorSetup = roundUp(rawFloor, step);
+    const monthly = lines.reduce((s, l) => s + l.monthly, 0);
+
+    return {
+        currency: cur,
+        package: pkgKey,
+        packageName: pkg.name,
+        lines,
+        subtotalSetup,
+        complexity: { key: cxKey, name: cx.name, multiplier: cx.multiplier, amount: Math.round(rawFloor - subtotalSetup) },
+        extraCourts,
+        extraLocations,
+        floorSetup,
+        quoteSetup,
+        roomToBargain: quoteSetup - floorSetup,
+        monthly,
+        hasCustom: !!(state.custom && String(state.custom).trim()),
+        commission: {
+            rate: CONFIG.COMMISSION_RATE,
+            atQuote: Math.round(quoteSetup * CONFIG.COMMISSION_RATE),
+            atFloor: Math.round(floorSetup * CONFIG.COMMISSION_RATE),
+        },
+    };
+}
+
+function money(n, cur) {
+    const s = Math.round(n).toLocaleString('en-US');
+    return cur === 'USD' ? '$' + s : 'LKR ' + s;
+}
+
+window.NL = { calc, CONFIG, money };
+</script>
+
+<script>
+/* ---------- UI (everything below reads/writes the page) ---------- */
+(function () {
+    const BUSINESS_TYPES = [
+        { id: 'futsal',    name: 'Futsal / sports ground',    unit: 'courts' },
+        { id: 'badminton', name: 'Badminton / indoor sports', unit: 'courts' },
+        { id: 'gaming',    name: 'Gaming centre',             unit: 'stations' },
+        { id: 'pool',      name: 'Pool & snooker',            unit: 'tables' },
+        { id: 'event',     name: 'Event venue',               unit: 'spaces' },
+        { id: 'other',     name: 'Other',                     unit: 'courts / spaces' },
+    ];
+    const BOOKING_METHODS = ['Phone calls', 'WhatsApp', 'Walk-in', 'Notebook', 'Another system'];
+
+    const STORE_KEY = 'nl-price-guide-v1';
+    const REP_KEY = 'nl-price-guide-rep';
+    const DEFAULTS = () => ({
+        market: 'LKR', type: '', bizName: '', owner: '', phone: '', city: '',
+        courts: 1, locations: 1, booking: [], features: [], extras: {}, custom: '', complexity: 'simple',
+    });
+
+    const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+        del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+    };
+
+    let state = DEFAULTS();
+    try { Object.assign(state, JSON.parse(store.get(STORE_KEY) || '{}')); } catch (e) {}
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const TICK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+    const tierTag = t => `<span class="tier ${t}">${CONFIG.PACKAGES[t].name}</span>`;
+
+    /* ----- Build the options from CONFIG ----- */
+    $('typeOpts').innerHTML = BUSINESS_TYPES.map(t =>
+        `<label class="opt"><input type="radio" name="type" value="${t.id}"><span><b>${esc(t.name)}</b></span></label>`).join('');
+
+    $('bookingOpts').innerHTML = BOOKING_METHODS.map(m =>
+        `<label><input type="checkbox" name="booking" value="${esc(m)}"><span>${esc(m)}</span></label>`).join('');
+
+    $('includedList').innerHTML = CONFIG.FEATURES.filter(f => f.tier === 'essential').map(f =>
+        `<li>${TICK}<div><b>${esc(f.name)}</b><small>${esc(f.say)}</small></div></li>`).join('');
+
+    $('featureOpts').innerHTML = CONFIG.FEATURES.filter(f => f.tier !== 'essential').map(f =>
+        `<label class="opt check"><input type="checkbox" name="feature" value="${f.id}"><span><span class="box">${TICK}</span>
+         <span class="txt"><span class="name"><b>${esc(f.name)}</b>${tierTag(f.tier)}</span><small>${esc(f.say)}</small></span></span></label>`).join('');
+
+    $('extraOpts').innerHTML = CONFIG.EXTRAS.map(x => x.max > 1
+        ? `<div class="extra-qty"><div class="txt"><b style="font-weight:500">${esc(x.name)}</b>${x.note ? `<small style="display:block;font-size:13.5px;color:var(--text-2)">${esc(x.note)}</small>` : ''}</div>
+           <div class="stepper"><button type="button" data-step="extra-${x.id}" data-d="-1" aria-label="Fewer">−</button><input type="number" id="extra-${x.id}" name="extraQty" data-id="${x.id}" min="0" max="${x.max}" inputmode="numeric" aria-label="${esc(x.name)}"><button type="button" data-step="extra-${x.id}" data-d="1" aria-label="More">+</button></div></div>`
+        : `<label class="opt check"><input type="checkbox" name="extra" value="${x.id}"><span><span class="box">${TICK}</span>
+           <span class="txt"><b>${esc(x.name)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span></span></label>`).join('');
+
+    $('cxOpts').innerHTML = Object.entries(CONFIG.COMPLEXITY).map(([k, c]) =>
+        `<label class="opt"><input type="radio" name="complexity" value="${k}"><span><b>${esc(c.name)}</b><small>${esc(c.guide)}</small></span></label>`).join('');
+
+    /* ----- State <-> form ----- */
+    const form = $('form');
+    function applyState() {
+        form.querySelectorAll('input[name="market"]').forEach(i => i.checked = i.value === state.market);
+        form.querySelectorAll('input[name="type"]').forEach(i => i.checked = i.value === state.type);
+        form.querySelectorAll('input[name="complexity"]').forEach(i => i.checked = i.value === state.complexity);
+        form.querySelectorAll('input[name="booking"]').forEach(i => i.checked = state.booking.includes(i.value));
+        form.querySelectorAll('input[name="feature"]').forEach(i => i.checked = state.features.includes(i.value));
+        form.querySelectorAll('input[name="extra"]').forEach(i => i.checked = (state.extras[i.value] || 0) > 0);
+        form.querySelectorAll('input[name="extraQty"]').forEach(i => i.value = state.extras[i.dataset.id] || 0);
+        ['bizName', 'owner', 'phone', 'city', 'courts', 'locations', 'custom'].forEach(k => $(k).value = state[k]);
+    }
+
+    function clampNum(input) {
+        const min = Number(input.min), max = Number(input.max);
+        let v = Math.floor(Number(input.value));
+        if (!Number.isFinite(v)) v = min;
+        return Math.min(max, Math.max(min, v));
+    }
+
+    function onChange(e) {
+        const t = e.target;
+        const n = t.name;
+        if (n === 'market' || n === 'type' || n === 'complexity') state[n] = t.value;
+        else if (n === 'booking') state.booking = [...form.querySelectorAll('input[name="booking"]:checked')].map(i => i.value);
+        else if (n === 'feature') state.features = [...form.querySelectorAll('input[name="feature"]:checked')].map(i => i.value);
+        else if (n === 'extra') state.extras[t.value] = t.checked ? 1 : 0;
+        else if (n === 'extraQty') { if (t.value !== '' || e.type === 'change') { const v = clampNum(t); state.extras[t.dataset.id] = v; if (e.type === 'change') t.value = v; } }
+        else if (n === 'courts' || n === 'locations') { if (t.value !== '' || e.type === 'change') { const v = clampNum(t); state[n] = v; if (e.type === 'change') t.value = v; } }
+        else if (n in state) state[n] = t.value;
+        t.classList.remove('invalid');
+        save(); render();
+    }
+    form.addEventListener('input', onChange);
+    form.addEventListener('change', onChange);
+
+    form.addEventListener('click', e => {
+        const b = e.target.closest('[data-step]');
+        if (!b) return;
+        const input = $(b.dataset.step);
+        input.value = clampNum({ value: (Number(input.value) || 0) + Number(b.dataset.d), min: input.min, max: input.max });
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    function save() { store.set(STORE_KEY, JSON.stringify(state)); }
+
+    /* ----- Rep name (remembered separately, survives Start over) ----- */
+    const repInput = $('repName');
+    repInput.value = store.get(REP_KEY) || '';
+    repInput.addEventListener('input', () => { store.set(REP_KEY, repInput.value.trim()); repInput.classList.remove('invalid'); });
+
+    /* ----- Rep / client view ----- */
+    const EYE = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+    const EYE_OFF = '<path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 4.2-5.1M9.9 5.2A9.4 9.4 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.2a3 3 0 0 1-4.2-4.2"/><path d="M2 2l20 20"/>';
+    let repView = false; // client view is the default on every page load
+    function setView(rep) {
+        repView = rep;
+        document.body.classList.toggle('client-view', !rep);
+        $('viewToggle').setAttribute('aria-pressed', String(rep));
+        $('viewLabel').textContent = rep ? 'Rep view' : 'Client view';
+        $('eyeIcon').innerHTML = rep ? EYE : EYE_OFF;
+        $('viewToggle').title = rep ? 'Showing rep-only info. Tap to hide it.' : 'Rep-only info hidden. Tap to show it.';
+    }
+    $('viewToggle').addEventListener('click', () => setView(!repView));
+    setView(false);
+
+    /* ----- Render ----- */
+    function render() {
+        const r = calc(state);
+        const m = n => money(n, r.currency);
+        const type = BUSINESS_TYPES.find(t => t.id === state.type);
+        const unit = type ? type.unit : 'courts';
+
+        $('courtsLabel').textContent = 'Number of ' + unit;
+
+        const pkg = CONFIG.PACKAGES[r.package];
+        const notes = [];
+        notes.push(`<b>${pkg.name}</b> includes up to ${pkg.includedCourts} ${unit} and ${pkg.includedLocations} location${pkg.includedLocations > 1 ? 's' : ''}.`);
+        if (r.extraCourts) notes.push(`${r.extraCourts} extra ${unit} added automatically.`);
+        if (r.extraLocations) notes.push(`${r.extraLocations} extra location${r.extraLocations > 1 ? 's' : ''} added automatically.`);
+        if (Number(state.locations) > 1) notes.push('More than one location needs the Advanced package.');
+        $('autoNote').innerHTML = notes.join(' ');
+
+        $('rSay').textContent = m(r.quoteSetup);
+        $('rMonthly').textContent = m(r.monthly);
+        $('rPkg').textContent = r.packageName;
+        $('rCustom').hidden = !r.hasCustom;
+        $('bSay').textContent = m(r.quoteSetup);
+        $('bMonthly').textContent = m(r.monthly);
+
+        const rep = s => `<span class="rep-only">${s}</span>`;
+        let html = r.lines.map(l => {
+            const label = l.key === 'extraCourts' ? `Extra ${unit} × ${l.qty}` : l.label;
+            const mo = l.monthly ? `<span class="mo">+ ${m(l.monthly)} / month</span>` : '';
+            return `<li><span>${esc(label)}</span>${rep(m(l.setup) + mo)}</li>`;
+        }).join('');
+        if (r.hasCustom) html += `<li><span>Custom work</span><span>Hirun will price this</span></li>`;
+        html += `<li><span>Complexity: ${esc(r.complexity.name)}${r.complexity.multiplier !== 1 ? ` (+${Math.round((r.complexity.multiplier - 1) * 100)}%)` : ''}</span>${rep(r.complexity.amount ? '+ ' + m(r.complexity.amount) : '—')}</li>`;
+        html += `<li class="sub rep-only"><span>Minimum</span><span>${m(r.floorSetup)}</span></li>`;
+        html += `<li class="rep-only"><span>Room to bargain (+${Math.round(CONFIG.QUOTE_MARKUP * 100)}%)</span><span>+ ${m(r.roomToBargain)}</span></li>`;
+        html += `<li class="total"><span>Say around</span><span>${m(r.quoteSetup)}</span></li>`;
+        html += `<li class="total"><span>Monthly</span><span>${m(r.monthly)} / month</span></li>`;
+        $('rLines').innerHTML = html;
+
+        $('cRate').textContent = Math.round(r.commission.rate * 100) + '%';
+        $('cQuote').textContent = m(r.quoteSetup);
+        $('cQuoteEarn').textContent = m(r.commission.atQuote);
+        $('cFloor').textContent = m(r.floorSetup);
+        $('cFloorEarn').textContent = m(r.commission.atFloor);
+    }
+
+    /* ----- WhatsApp ----- */
+    function buildMessage() {
+        const r = calc(state);
+        const m = n => money(n, r.currency);
+        const type = BUSINESS_TYPES.find(t => t.id === state.type);
+        const feats = CONFIG.FEATURES.filter(f => f.tier !== 'essential' && state.features.includes(f.id)).map(f => f.name);
+        const extras = CONFIG.EXTRAS.filter(x => (state.extras[x.id] || 0) > 0)
+            .map(x => x.name + (state.extras[x.id] > 1 ? ' × ' + state.extras[x.id] : ''));
+        const dash = s => (s && String(s).trim()) || '-';
+        return [
+            `New lead from ${repInput.value.trim()}`,
+            `Business: ${state.bizName.trim()} (${type ? type.name : '-'}), ${dash(state.city)}`,
+            `Owner: ${dash(state.owner)}, ${state.phone.trim()}`,
+            `Courts: ${state.courts}, Locations: ${state.locations}`,
+            `Books today by: ${state.booking.length ? state.booking.join(', ') : '-'}`,
+            `Package: ${r.packageName}`,
+            `Features: ${feats.length ? 'Essentials + ' + feats.join(', ') : 'Essentials only'}`,
+            `Extras: ${extras.length ? extras.join(', ') : 'None'}`,
+            `Complexity: ${r.complexity.name}`,
+            `Quoted: ${m(r.quoteSetup)} + ${m(r.monthly)}/month`,
+            `Notes: ${dash(state.custom)}`,
+        ].join('\n');
+    }
+
+    $('sendBtn').addEventListener('click', () => {
+        const missing = [];
+        if (!repInput.value.trim()) missing.push(['your name', repInput]);
+        if (!state.bizName.trim()) missing.push(['business name', $('bizName')]);
+        if (!state.phone.trim()) missing.push(['phone', $('phone')]);
+        if (missing.length) {
+            missing.forEach(([, el]) => el.classList.add('invalid'));
+            $('sendError').textContent = 'Add ' + missing.map(x => x[0]).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' first.';
+            missing[0][1].scrollIntoView({ block: 'center' });
+            missing[0][1].focus({ preventScroll: true });
+            return;
+        }
+        $('sendError').textContent = '';
+        const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+        const w = window.open(url, '_blank');
+        if (!w) location.href = url;
+    });
+
+    /* ----- Start over ----- */
+    $('restartBtn').addEventListener('click', () => {
+        if (!confirm('Clear everything and start a new business?')) return;
+        store.del(STORE_KEY);
+        state = DEFAULTS();
+        applyState(); render();
+        $('sendError').textContent = '';
+        form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+        window.scrollTo({ top: 0 });
+    });
+
+    /* ----- Sticky bar: hide while the result is on screen ----- */
+    $('seePrice').addEventListener('click', () => $('result').scrollIntoView({ block: 'start' }));
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => $('bar').classList.toggle('hide', entry.isIntersecting), { threshold: 0.08 })
+            .observe($('result'));
+    }
+
+    applyState();
+    render();
+})();
+</script>
+</body>
+</html>

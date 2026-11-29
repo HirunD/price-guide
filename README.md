@@ -27,10 +27,10 @@ Share that link with reps only. Don't link it from the main Nico Labs site. The 
 
    ```js
    essential: { name: 'Essential', includedCourts: 3, includedLocations: 1,
-                LKR: { setup: 150000, monthly: 10000 }, USD: { setup: 299, monthly: 39 } },
+                LKR: { setup: 120000, monthly: 10000 }, USD: { setup: 239, monthly: 39 } },
    ```
 
-   Use whole numbers, no commas (`150000`, not `150,000`).
+   Use whole numbers, no commas (`120000`, not `120,000`).
 4. Click **Commit changes**. The live page updates in about a minute (refresh to see it).
 
 What's in the CONFIG block:

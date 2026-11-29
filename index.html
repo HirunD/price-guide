@@ -455,32 +455,34 @@ const CONFIG = {
     // feature, and more than one location means Advanced.
     PACKAGES: {
         essential: { name: 'Essential', includedCourts: 3,  includedLocations: 1,
-                     LKR: { setup: 150000, monthly: 10000 }, USD: { setup: 299, monthly: 39 } },
+                     LKR: { setup: 120000, monthly: 10000 }, USD: { setup: 239, monthly: 39 } },
         business:  { name: 'Business',  includedCourts: 8,  includedLocations: 1,
-                     LKR: { setup: 250000, monthly: 15000 }, USD: { setup: 499, monthly: 69 } },
+                     LKR: { setup: 200000, monthly: 15000 }, USD: { setup: 399, monthly: 69 } },
         advanced:  { name: 'Advanced',  includedCourts: 15, includedLocations: 3,
-                     LKR: { setup: 400000, monthly: 25000 }, USD: { setup: 799, monthly: 119 } },
+                     LKR: { setup: 325000, monthly: 25000 }, USD: { setup: 649, monthly: 119 } },
     },
 
     // ---- Courts and locations beyond what the package includes ---------
-    EXTRA_COURT:    { LKR: { setup: 10000, monthly: 1000 }, USD: { setup: 25,  monthly: 3 } },   // per court / station / table
-    EXTRA_LOCATION: { LKR: { setup: 75000, monthly: 5000 }, USD: { setup: 199, monthly: 19 } },  // per location
+    EXTRA_COURT:    { LKR: { setup: 7500,  monthly: 1000 }, USD: { setup: 20,  monthly: 3 } },   // per court / station / table
+    EXTRA_LOCATION: { LKR: { setup: 60000, monthly: 5000 }, USD: { setup: 159, monthly: 19 } },  // per location
 
     // ---- Extras (add-ons). PLACEHOLDER PRICES. -------------------------
     // max: 1 = a tick box. max > 1 = a number picker (price is per unit).
     EXTRAS: [
+        { id: 'insights',    name: 'Business insights', note: 'Busiest and quietest hours, busiest days, most popular courts, regular players.', max: 1,
+          LKR: { setup: 50000, monthly: 0 },    USD: { setup: 125, monthly: 0 } },
         { id: 'payments',    name: 'Online payments / deposits', note: 'They apply with their BR. We help.', max: 1,
-          LKR: { setup: 50000, monthly: 0 },    USD: { setup: 150, monthly: 0 } },
+          LKR: { setup: 40000, monthly: 0 },    USD: { setup: 120, monthly: 0 } },
         { id: 'memberships', name: 'Memberships / prepaid packages', max: 1,
-          LKR: { setup: 40000, monthly: 0 },    USD: { setup: 100, monthly: 0 } },
+          LKR: { setup: 30000, monthly: 0 },    USD: { setup: 80,  monthly: 0 } },
         { id: 'tournaments', name: 'Tournaments / leagues', max: 1,
-          LKR: { setup: 40000, monthly: 0 },    USD: { setup: 100, monthly: 0 } },
+          LKR: { setup: 30000, monthly: 0 },    USD: { setup: 80,  monthly: 0 } },
         { id: 'coaching',    name: 'Coaching sessions / classes', max: 1,
-          LKR: { setup: 30000, monthly: 0 },    USD: { setup: 75,  monthly: 0 } },
+          LKR: { setup: 25000, monthly: 0 },    USD: { setup: 60,  monthly: 0 } },
         { id: 'language',    name: 'Sinhala or Tamil language', note: 'Per language.', max: 2,
           LKR: { setup: 10000, monthly: 0 },    USD: { setup: 25,  monthly: 0 } },
         { id: 'migration',   name: 'Move data from their old system', max: 1,
-          LKR: { setup: 25000, monthly: 0 },    USD: { setup: 75,  monthly: 0 } },
+          LKR: { setup: 20000, monthly: 0 },    USD: { setup: 60,  monthly: 0 } },
     ],
 
     // ---- Complexity (multiplies the SETUP price only) ------------------
@@ -499,7 +501,6 @@ const CONFIG = {
         { id: 'prices',     tier: 'essential', name: 'Prices and opening hours', say: 'Different prices and hours for each court. Off-peak pricing.' },
         { id: 'dashboard',  tier: 'essential', name: 'Owner dashboard',          say: "Today's bookings and courts in use, at a glance." },
         { id: 'income',     tier: 'essential', name: 'Income tracking',          say: 'Income by day, week and month. Cash and payments recorded for each booking.' },
-        { id: 'insights',   tier: 'business',  name: 'Business insights',        say: 'Busiest and quietest hours, busiest days, most popular courts, regular players.' },
         { id: 'staff',      tier: 'business',  name: 'Staff logins',             say: 'Staff get their own access. The owner sees everything.' },
         { id: 'qr',         tier: 'business',  name: 'QR check-in',              say: 'Every player gets a QR code. Check in a team in seconds.' },
         { id: 'workflows',  tier: 'advanced',  name: 'Custom workflows',         say: 'Anything unusual about how they run things.' },

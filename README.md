@@ -49,12 +49,16 @@ What's in the CONFIG block:
 
 ## Lead tracking (Firebase Firestore)
 
-When a rep taps **Send**, the lead is also saved to the `leads` collection in Firestore. Sending the same lead again updates the same document (no duplicates). Each lead starts with `status: "new"`. Change it in the Firebase console as the lead progresses.
+When a rep taps **Send**, the lead is also saved to the `leads` collection in Firestore. Sending the same lead again updates the same document (no duplicates).
+
+Reps tap **Leads** in the header to see every lead sent under their name: what they quoted, the date, and the status, plus how much commission they've earned from won deals. Tapping a lead opens it in the price guide, where they can change anything and **Save changes**, and mark it **Just sent / Still talking / Won / Lost**. When it's won, they enter the final agreed price and see their commission.
+
+There's no login. Leads are matched by the rep name typed at the top (not case-sensitive), so a rep must type their name the same way each time.
 
 Setup, once:
 
 1. In the [Firebase console](https://console.firebase.google.com), create a project, then **Build → Firestore Database → Create database** (production mode).
-2. **Firestore → Rules**: paste the contents of `firestore.rules` and **Publish**. Anyone can add or update leads. Nobody can read or delete them from the page.
+2. **Firestore → Rules**: paste the contents of `firestore.rules` and **Publish**. Anyone with the page can add, read and update leads. Deleting is only possible from the console.
 3. **Project settings → Your apps → Web (`</>`)**: register an app and copy the config values into `.env`.
 4. Run `node scripts/build-config.mjs`. This writes `firebase-config.js`.
 5. Commit `firebase-config.js` (the page needs it online). `.env` stays local.

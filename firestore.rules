@@ -1,11 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone can add or update a lead. Nobody can read or delete from the page;
-    // view and manage leads in the Firebase console.
+    // No login: anyone with the page can add, read and update leads.
+    // Reps see their own leads by name on the page. Deleting is only possible from the Firebase console.
     match /leads/{leadId} {
+      allow read: if true;
       allow create, update: if request.resource.size() < 60;
-      allow read, delete: if false;
+      allow delete: if false;
     }
   }
 }

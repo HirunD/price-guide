@@ -266,8 +266,55 @@ body.client-view .rep-only { display: none !important; }
 .bar-price span { font-size: 13px; color: var(--text-2); white-space: nowrap; }
 .bar .btn { width: auto; flex: none; min-height: 50px; padding: 0 18px; font-size: 15px; background: var(--iri); color: #120F1C; }
 
+[hidden] { display: none !important; }
+.top-actions { display: flex; gap: 8px; flex: none; }
+
+/* Saved-lead editing */
+.edit-banner { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(106, 240, 255, .07); border: 1px solid rgba(106, 240, 255, .3); font-size: 14.5px; color: var(--text-2); }
+.edit-banner b { color: var(--text); font-weight: 600; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--cyan); text-decoration: underline; cursor: pointer; font-size: 14.5px; }
+.status-box { margin-top: 18px; padding: 16px; border-radius: 12px; background: rgba(106, 240, 255, .05); border: 1px solid rgba(106, 240, 255, .25); }
+.status-box h3 { font-size: 16px; font-weight: 600; color: var(--cyan); margin-bottom: 10px; }
+.status-box .field { margin-top: 14px; }
+.status-box .earn { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+.status-box .earn b { color: var(--gold); }
+.btn-save { margin-top: 14px; background: var(--iri); color: #120F1C; min-height: 52px; font-size: 16px; }
+.chips.status-chips input[value="won"]:checked + span { background: var(--wa); color: #06210F; }
+.chips.status-chips input[value="lost"]:checked + span { background: rgba(255, 138, 212, .85); color: #1C0F18; }
+
+/* My leads */
+.lead-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.stat { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); }
+.stat small { display: block; font-size: 12px; color: var(--muted); }
+.stat b { display: block; margin-top: 2px; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.stat.earned b { color: var(--gold); font-size: 15px; }
+.lead-filter { margin-top: 16px; }
+.lead-list { display: grid; gap: 10px; margin-top: 14px; }
+.lead-card {
+    display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; cursor: pointer;
+    padding: 14px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(7, 6, 11, .5);
+    transition: border-color .2s ease;
+}
+.lead-card:hover { border-color: var(--cyan); }
+.lc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lc-top b { font-weight: 600; font-size: 16.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-meta { font-size: 13.5px; color: var(--muted); }
+.lc-price { font-size: 14.5px; color: var(--text-2); }
+.lc-price b { color: var(--text); font-weight: 500; }
+.pill { flex: none; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.pill.new { background: rgba(155, 123, 255, .18); color: var(--violet); }
+.pill.talking { background: rgba(243, 203, 122, .16); color: var(--gold); }
+.pill.won { background: rgba(37, 211, 102, .18); color: var(--wa); }
+.pill.lost { background: rgba(255, 138, 212, .14); color: var(--pink); }
+.leads-msg { margin-top: 16px; text-align: center; color: var(--muted); font-size: 14.5px; }
+.leads-msg:empty { display: none; }
+.new-lead { margin-top: 16px; }
+
 @media (min-width: 560px) {
     .step, .result { padding: 26px 24px; }
+}
+@media (max-width: 419px) {
+    .brand > div { display: none; }
 }
 @media (max-width: 379px) {
     .brand small { display: none; }
@@ -289,15 +336,40 @@ body.client-view .rep-only { display: none !important; }
                 <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="nlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6ECFF"/><stop offset=".35" stop-color="#FFB3E3"/><stop offset=".65" stop-color="#A9F5FF"/><stop offset="1" stop-color="#FFF0C2"/></linearGradient></defs><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#0D0B14" stroke="url(#nlg)" stroke-width="2.5"/><path d="M22 43V21l20 22V21" fill="none" stroke="url(#nlg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <div><b>Nico Labs</b><small>Price guide</small></div>
             </div>
-            <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false">
-                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-                <span id="viewLabel">Client view</span>
-            </button>
+            <div class="top-actions">
+                <button type="button" class="view-toggle" id="leadsBtn" aria-pressed="false" title="Leads you've sent">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+                    <span>Leads</span>
+                </button>
+                <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false">
+                    <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+                    <span id="viewLabel">Client view</span>
+                </button>
+            </div>
         </div>
     </div>
 </header>
 
-<main class="wrap">
+<!-- My leads -->
+<main class="wrap" id="leadsView" hidden>
+    <section class="intro">
+        <h1><span class="chrome">My leads</span></h1>
+        <p id="leadsSub">Every business you've sent to Nico Labs. Tap one to update it.</p>
+    </section>
+    <div class="lead-stats" id="leadStats"></div>
+    <div class="chips lead-filter" role="radiogroup" aria-label="Show">
+        <label><input type="radio" name="leadFilter" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="leadFilter" value="open"><span>Open</span></label>
+        <label><input type="radio" name="leadFilter" value="won"><span>Won</span></label>
+        <label><input type="radio" name="leadFilter" value="lost"><span>Lost</span></label>
+    </div>
+    <ul class="lead-list" id="leadList"></ul>
+    <p class="leads-msg" id="leadsMsg" role="status"></p>
+    <button type="button" class="btn btn-ghost new-lead" id="newLeadBtn">+ Price a new business</button>
+    <p class="foot">Nico Labs · Galle, Sri Lanka</p>
+</main>
+
+<main class="wrap" id="quoteView">
     <div class="rep-row">
         <label for="repName">Your name</label>
         <input type="text" id="repName" name="rep" autocomplete="name" placeholder="Rep name (asked once)">
@@ -306,6 +378,7 @@ body.client-view .rep-only { display: none !important; }
     <section class="intro">
         <h1><span class="chrome">Price guide</span></h1>
         <p>Tick what the business needs. Get a rough price to say out loud. Send the lead to Hirun.</p>
+        <p class="edit-banner rep-only" id="editBanner" hidden>Editing your saved lead <b id="editName"></b>. Tap <b>Save changes</b> at the bottom when you're done. <button type="button" class="link-btn" data-go="leads">Back to my leads</button></p>
     </section>
 
     <form id="form" autocomplete="off" onsubmit="return false">
@@ -402,13 +475,30 @@ body.client-view .rep-only { display: none !important; }
             <p class="fine">You don't earn commission on the monthly fee.</p>
         </div>
 
+        <div class="status-box rep-only" id="statusBox" hidden>
+            <h3>How did it go?</h3>
+            <div class="chips status-chips" role="radiogroup" aria-label="Lead status">
+                <label><input type="radio" name="status" value="new"><span>Just sent</span></label>
+                <label><input type="radio" name="status" value="talking"><span>Still talking</span></label>
+                <label><input type="radio" name="status" value="won"><span>Won, they signed</span></label>
+                <label><input type="radio" name="status" value="lost"><span>Lost</span></label>
+            </div>
+            <div class="field" id="closedField" hidden>
+                <label for="closedPrice">Final setup price they agreed to</label>
+                <input type="number" id="closedPrice" min="0" inputmode="numeric">
+            </div>
+            <p class="earn" id="closedEarn" hidden></p>
+            <button type="button" class="btn btn-save" id="saveBtn">Save changes</button>
+            <p class="send-note" id="updateStatus" aria-live="polite"></p>
+        </div>
+
         <p class="disclaimer">Rough estimate. The final price is confirmed by Nico Labs after a quick call.</p>
         <p class="domain-note">A premium domain name, if they want one, is paid separately.</p>
 
         <div class="send">
             <button type="button" class="btn btn-wa" id="sendBtn">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.8l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>
-                Send to Nico Labs on WhatsApp
+                <span id="sendBtnLabel">Send to Nico Labs on WhatsApp</span>
             </button>
             <p class="form-error" id="sendError" role="alert"></p>
             <p class="send-note" id="saveStatus" aria-live="polite"></p>
@@ -617,11 +707,20 @@ function getDb() {
 async function saveLead(id, lead, isNew) {
     const { fs, db } = await getDb();
     const data = { ...lead, updatedAt: fs.serverTimestamp() };
-    if (isNew) { data.createdAt = fs.serverTimestamp(); data.status = 'new'; }
+    if (isNew) data.createdAt = fs.serverTimestamp();
     await fs.setDoc(fs.doc(db, CONFIG.LEADS_COLLECTION, id), data, { merge: true });
 }
 
-window.NL = { calc, CONFIG, money, saveLead };
+// All leads sent under one rep name (case-insensitive), newest first.
+async function listLeads(repKey) {
+    const { fs, db } = await getDb();
+    const snap = await fs.getDocs(fs.query(fs.collection(db, CONFIG.LEADS_COLLECTION), fs.where('repKey', '==', repKey)));
+    const ms = t => (t && t.toMillis ? t.toMillis() : 0);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+}
+
+window.NL = { calc, CONFIG, money, saveLead, listLeads };
 </script>
 
 <script>
@@ -642,8 +741,10 @@ window.NL = { calc, CONFIG, money, saveLead };
     const DEFAULTS = () => ({
         market: 'LKR', type: '', bizName: '', owner: '', phone: '', city: '',
         courts: 1, locations: 1, booking: [], features: [], extras: {}, custom: '', complexity: 'simple',
-        leadId: '', leadSaved: false,
+        leadId: '', leadSaved: false, status: 'new', closedPrice: '',
     });
+    const FORM_KEYS = ['market', 'type', 'bizName', 'owner', 'phone', 'city', 'courts', 'locations', 'booking', 'features', 'extras', 'custom', 'complexity'];
+    const STATUS = { new: 'Just sent', talking: 'Still talking', won: 'Won', lost: 'Lost' };
 
     const store = {
         get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -791,6 +892,25 @@ window.NL = { calc, CONFIG, money, saveLead };
         $('cQuoteEarn').textContent = m(r.commission.atQuote);
         $('cFloor').textContent = m(r.floorSetup);
         $('cFloorEarn').textContent = m(r.commission.atFloor);
+
+        renderLeadStatus(r);
+    }
+
+    // Status box + edit banner, only for a lead that's already been saved.
+    function renderLeadStatus(r) {
+        const saved = state.leadSaved;
+        $('statusBox').hidden = !saved;
+        $('editBanner').hidden = !saved;
+        $('editName').textContent = state.bizName.trim() || 'this business';
+        document.querySelectorAll('input[name="status"]').forEach(i => i.checked = i.value === state.status);
+        const won = state.status === 'won';
+        $('closedField').hidden = !won;
+        $('closedPrice').placeholder = 'e.g. ' + Math.round(r.quoteSetup);
+        if (document.activeElement !== $('closedPrice')) $('closedPrice').value = state.closedPrice;
+        const closed = Number(state.closedPrice) || 0;
+        $('closedEarn').hidden = !(won && closed);
+        $('closedEarn').innerHTML = `Closed at ${money(closed, r.currency)} → <b>you earn ${money(closed * CONFIG.COMMISSION_RATE, r.currency)}</b>`;
+        $('sendBtnLabel').textContent = saved ? 'Send update to Nico Labs on WhatsApp' : 'Send to Nico Labs on WhatsApp';
     }
 
     /* ----- WhatsApp ----- */
@@ -802,8 +922,10 @@ window.NL = { calc, CONFIG, money, saveLead };
         const extras = CONFIG.EXTRAS.filter(x => (state.extras[x.id] || 0) > 0)
             .map(x => x.name + (state.extras[x.id] > 1 ? ' × ' + state.extras[x.id] : ''));
         const dash = s => (s && String(s).trim()) || '-';
+        const won = state.status === 'won' && Number(state.closedPrice);
         return [
-            `New lead from ${repInput.value.trim()}`,
+            `${state.leadSaved ? 'Updated' : 'New'} lead from ${repInput.value.trim()}`,
+            ...(state.leadSaved ? [`Status: ${STATUS[state.status] || 'Just sent'}${won ? ', closed at ' + m(state.closedPrice) : ''}`] : []),
             `Business: ${state.bizName.trim()} (${type ? type.name : '-'}), ${dash(state.city)}`,
             `Owner: ${dash(state.owner)}, ${state.phone.trim()}`,
             `Courts: ${state.courts}, Locations: ${state.locations}`,
@@ -817,25 +939,45 @@ window.NL = { calc, CONFIG, money, saveLead };
         ].join('\n');
     }
 
-    $('sendBtn').addEventListener('click', () => {
+    function validate(errEl) {
         const missing = [];
         if (!repInput.value.trim()) missing.push(['your name', repInput]);
         if (!state.bizName.trim()) missing.push(['business name', $('bizName')]);
         if (!state.phone.trim()) missing.push(['phone', $('phone')]);
         if (missing.length) {
             missing.forEach(([, el]) => el.classList.add('invalid'));
-            $('sendError').textContent = 'Add ' + missing.map(x => x[0]).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' first.';
+            errEl.textContent = 'Add ' + missing.map(x => x[0]).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' first.';
             missing[0][1].scrollIntoView({ block: 'center' });
             missing[0][1].focus({ preventScroll: true });
-            return;
+            return false;
         }
-        $('sendError').textContent = '';
-        // Save to Firestore first (async), then open WhatsApp right away so popup blockers allow it.
-        trackLead();
+        errEl.textContent = '';
+        return true;
+    }
+
+    $('sendBtn').addEventListener('click', () => {
+        if (!validate($('sendError'))) return;
+        // Build the message before saving (it says "New" or "Updated"), then open WhatsApp right away so popup blockers allow it.
         const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+        trackLead($('saveStatus'), 'Lead saved. Find it under Leads.');
         const w = window.open(url, '_blank');
         if (!w) location.href = url;
     });
+
+    $('saveBtn').addEventListener('click', () => {
+        if (!validate($('updateStatus'))) return;
+        trackLead($('updateStatus'), 'Saved.');
+    });
+
+    // Status buttons save straight away.
+    document.querySelectorAll('input[name="status"]').forEach(i => i.addEventListener('change', () => {
+        state.status = i.value;
+        if (i.value === 'won' && !state.closedPrice) state.closedPrice = String(calc(state).quoteSetup);
+        save(); render();
+        trackLead($('updateStatus'), i.value === 'won' ? 'Marked as won. Nice one!' : 'Status saved.');
+    }));
+    $('closedPrice').addEventListener('input', e => { state.closedPrice = e.target.value; save(); render(); });
+    $('closedPrice').addEventListener('change', () => trackLead($('updateStatus'), 'Final price saved.'));
 
     function buildLead() {
         const r = calc(state);
@@ -859,33 +1001,135 @@ window.NL = { calc, CONFIG, money, saveLead };
             floorSetup: r.floorSetup,
             monthly: r.monthly,
             notes: state.custom.trim(),
+            repKey: repKey(),
+            status: STATUS[state.status] ? state.status : 'new',
+            closedPrice: Number(state.closedPrice) || 0,
+            form: Object.fromEntries(FORM_KEYS.map(k => [k, state[k]])),
         };
     }
 
-    function trackLead() {
-        const status = $('saveStatus');
-        if (!CONFIG.FIREBASE.apiKey) { status.textContent = ''; return; }
+    const repKey = () => repInput.value.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function trackLead(statusEl, okText) {
+        if (!CONFIG.FIREBASE.apiKey) { statusEl.textContent = ''; return; }
         if (!state.leadId) {
             state.leadId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
             save();
         }
-        const isNew = !state.leadSaved;
-        status.textContent = 'Saving lead…';
-        saveLead(state.leadId, buildLead(), isNew)
-            .then(() => { state.leadSaved = true; save(); status.textContent = 'Lead saved to tracker.'; })
-            .catch(err => { console.error('Lead save failed', err); status.textContent = "Couldn't save to tracker. WhatsApp still has the lead. Tap Send again later to retry."; });
+        const id = state.leadId, isNew = !state.leadSaved;
+        statusEl.textContent = 'Saving…';
+        saveLead(id, buildLead(), isNew)
+            .then(() => {
+                if (state.leadId !== id) return; // they moved on to another lead meanwhile
+                const first = !state.leadSaved;
+                state.leadSaved = true; save();
+                if (first) render();
+                statusEl.textContent = okText;
+            })
+            .catch(err => { console.error('Lead save failed', err); statusEl.textContent = "Couldn't save. Check your internet and try again."; });
     }
 
     /* ----- Start over ----- */
-    $('restartBtn').addEventListener('click', () => {
-        if (!confirm('Clear everything and start a new business?')) return;
+    function resetLead() {
         store.del(STORE_KEY);
         state = DEFAULTS();
         applyState(); render();
-        $('sendError').textContent = '';
-        $('saveStatus').textContent = '';
+        ['sendError', 'saveStatus', 'updateStatus'].forEach(id => $(id).textContent = '');
         form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
         window.scrollTo({ top: 0 });
+    }
+    // Something typed in that hasn't been saved as a lead yet.
+    const hasUnsaved = () => !state.leadSaved && !!(state.bizName.trim() || state.phone.trim() || state.owner.trim());
+
+    $('restartBtn').addEventListener('click', () => {
+        if (!confirm('Clear everything and start a new business?')) return;
+        resetLead();
+    });
+
+    /* ----- My leads ----- */
+    let leads = [];
+    const fmtDate = t => t && t.toDate ? t.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+    function showLeads(on) {
+        $('leadsView').hidden = !on;
+        $('quoteView').hidden = on;
+        $('bar').hidden = on;
+        $('leadsBtn').setAttribute('aria-pressed', String(on));
+        window.scrollTo({ top: 0 });
+        if (on) loadLeads();
+    }
+    $('leadsBtn').addEventListener('click', () => showLeads($('leadsView').hidden));
+    document.addEventListener('click', e => { if (e.target.closest('[data-go="leads"]')) showLeads(true); });
+
+    async function loadLeads() {
+        const msg = $('leadsMsg');
+        $('leadList').innerHTML = ''; $('leadStats').innerHTML = '';
+        if (!CONFIG.FIREBASE.apiKey) { msg.textContent = 'Lead tracking is not set up yet.'; return; }
+        if (!repKey()) { msg.textContent = 'Type your name at the top of the price guide first. Your leads are saved under it.'; return; }
+        $('leadsSub').textContent = `Every business ${repInput.value.trim()} has sent to Nico Labs. Tap one to update it.`;
+        msg.textContent = 'Loading…';
+        try {
+            leads = await listLeads(repKey());
+            renderLeads();
+        } catch (err) {
+            console.error('Loading leads failed', err);
+            msg.textContent = "Couldn't load your leads. Check your internet and try again.";
+        }
+    }
+
+    function renderLeads() {
+        const filter = (document.querySelector('input[name="leadFilter"]:checked') || {}).value || 'all';
+        const shown = leads.filter(l => filter === 'all' || (filter === 'open' ? l.status !== 'won' && l.status !== 'lost' : l.status === filter));
+
+        const won = leads.filter(l => l.status === 'won');
+        const earned = {};
+        won.forEach(l => { earned[l.currency] = (earned[l.currency] || 0) + (l.closedPrice || l.quoteSetup || 0) * CONFIG.COMMISSION_RATE; });
+        const earnedTxt = Object.entries(earned).map(([c, v]) => money(v, c)).join(' + ') || money(0, 'LKR');
+        $('leadStats').innerHTML =
+            `<div class="stat"><small>Sent</small><b>${leads.length}</b></div>` +
+            `<div class="stat"><small>Won</small><b>${won.length}</b></div>` +
+            `<div class="stat earned"><small>You've earned</small><b>${esc(earnedTxt)}</b></div>`;
+
+        $('leadList').innerHTML = shown.map(l => {
+            const m = n => money(n || 0, l.currency);
+            const st = STATUS[l.status] ? l.status : 'new';
+            const price = st === 'won' && l.closedPrice
+                ? `Closed at <b>${m(l.closedPrice)}</b> · you earn <b>${m(l.closedPrice * CONFIG.COMMISSION_RATE)}</b>`
+                : `Quoted <b>${m(l.quoteSetup)}</b> + ${m(l.monthly)} / month`;
+            const meta = [l.businessType, l.city, fmtDate(l.createdAt)].filter(Boolean).map(esc).join(' · ');
+            return `<li><button type="button" class="lead-card" data-id="${esc(l.id)}">
+                <span class="lc-top"><b>${esc(l.business || 'Unnamed business')}</b><span class="pill ${st}">${STATUS[st]}</span></span>
+                <span class="lc-meta">${meta}</span>
+                <span class="lc-price">${price}</span></button></li>`;
+        }).join('');
+
+        $('leadsMsg').textContent = leads.length === 0 ? "No leads yet. Ones you send to Nico Labs will show up here."
+            : shown.length === 0 ? 'Nothing here.' : '';
+    }
+    document.querySelectorAll('input[name="leadFilter"]').forEach(i => i.addEventListener('change', renderLeads));
+
+    $('leadList').addEventListener('click', e => {
+        const card = e.target.closest('.lead-card');
+        if (!card) return;
+        const l = leads.find(x => x.id === card.dataset.id);
+        if (!l) return;
+        if (hasUnsaved() && !confirm("The business you're pricing hasn't been sent yet. Open this lead anyway?")) return;
+        state = Object.assign(DEFAULTS(), l.form || {}, {
+            leadId: l.id, leadSaved: true,
+            status: STATUS[l.status] ? l.status : 'new',
+            closedPrice: l.closedPrice ? String(l.closedPrice) : '',
+        });
+        save();
+        applyState(); render();
+        ['sendError', 'saveStatus', 'updateStatus'].forEach(id => $(id).textContent = '');
+        setView(true); // reviewing their own lead, so show rep info and the status box
+        showLeads(false);
+    });
+
+    $('newLeadBtn').addEventListener('click', () => {
+        if (hasUnsaved() && !confirm("The business you're pricing hasn't been sent yet. Clear it and start a new one?")) return;
+        resetLead();
+        showLeads(false);
     });
 
     /* ----- Sticky bar: hide while the result is on screen ----- */

@@ -411,6 +411,7 @@ body.client-view .rep-only { display: none !important; }
                 Send to Nico Labs on WhatsApp
             </button>
             <p class="form-error" id="sendError" role="alert"></p>
+            <p class="send-note" id="saveStatus" aria-live="polite"></p>
             <p class="send-note">Send this as soon as you've spoken to them, so the lead is registered to you.</p>
         </div>
 
@@ -431,6 +432,7 @@ body.client-view .rep-only { display: none !important; }
     </div>
 </div>
 
+<script src="firebase-config.js"></script>
 <script>
 /* =====================================================================
    CONFIG: ALL PRICES LIVE HERE. Edit a number, commit, done.
@@ -449,6 +451,11 @@ const CONFIG = {
 
     // Hirun's WhatsApp number (country code, no + or spaces).
     WHATSAPP_NUMBER: '94768088170',
+
+    // Firebase project that stores every lead. Values come from .env via
+    // `node scripts/build-config.mjs` → firebase-config.js. Empty apiKey = saving off.
+    FIREBASE: window.FIREBASE_CONFIG || {},
+    LEADS_COLLECTION: 'leads',
 
     // ---- Packages ------------------------------------------------------
     // The package is picked automatically: highest tier of any ticked
@@ -590,7 +597,31 @@ function money(n, cur) {
     return cur === 'USD' ? '$' + s : 'LKR ' + s;
 }
 
-window.NL = { calc, CONFIG, money };
+/* ---------- Lead tracking (Firestore) ----------
+   Loaded lazily so the page still works offline or if Firebase is down. */
+const FB_VER = '10.12.2';
+let dbPromise = null;
+function getDb() {
+    if (!CONFIG.FIREBASE.apiKey) return Promise.reject(new Error('Firebase not configured'));
+    if (!dbPromise) {
+        dbPromise = Promise.all([
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`),
+        ]).then(([app, fs]) => ({ fs, db: fs.getFirestore(app.initializeApp(CONFIG.FIREBASE)) }))
+          .catch(e => { dbPromise = null; throw e; });
+    }
+    return dbPromise;
+}
+
+// Creates the lead the first time, then updates the same document on re-sends.
+async function saveLead(id, lead, isNew) {
+    const { fs, db } = await getDb();
+    const data = { ...lead, updatedAt: fs.serverTimestamp() };
+    if (isNew) { data.createdAt = fs.serverTimestamp(); data.status = 'new'; }
+    await fs.setDoc(fs.doc(db, CONFIG.LEADS_COLLECTION, id), data, { merge: true });
+}
+
+window.NL = { calc, CONFIG, money, saveLead };
 </script>
 
 <script>
@@ -611,6 +642,7 @@ window.NL = { calc, CONFIG, money };
     const DEFAULTS = () => ({
         market: 'LKR', type: '', bizName: '', owner: '', phone: '', city: '',
         courts: 1, locations: 1, booking: [], features: [], extras: {}, custom: '', complexity: 'simple',
+        leadId: '', leadSaved: false,
     });
 
     const store = {
@@ -798,10 +830,51 @@ window.NL = { calc, CONFIG, money };
             return;
         }
         $('sendError').textContent = '';
+        // Save to Firestore first (async), then open WhatsApp right away so popup blockers allow it.
+        trackLead();
         const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
         const w = window.open(url, '_blank');
         if (!w) location.href = url;
     });
+
+    function buildLead() {
+        const r = calc(state);
+        const type = BUSINESS_TYPES.find(t => t.id === state.type);
+        return {
+            rep: repInput.value.trim(),
+            business: state.bizName.trim(),
+            businessType: type ? type.name : '',
+            owner: state.owner.trim(),
+            phone: state.phone.trim(),
+            city: state.city.trim(),
+            courts: Number(state.courts) || 0,
+            locations: Number(state.locations) || 1,
+            bookingToday: state.booking,
+            package: r.packageName,
+            features: CONFIG.FEATURES.filter(f => f.tier !== 'essential' && state.features.includes(f.id)).map(f => f.name),
+            extras: CONFIG.EXTRAS.filter(x => (state.extras[x.id] || 0) > 0).map(x => ({ name: x.name, qty: state.extras[x.id] })),
+            complexity: r.complexity.name,
+            currency: r.currency,
+            quoteSetup: r.quoteSetup,
+            floorSetup: r.floorSetup,
+            monthly: r.monthly,
+            notes: state.custom.trim(),
+        };
+    }
+
+    function trackLead() {
+        const status = $('saveStatus');
+        if (!CONFIG.FIREBASE.apiKey) { status.textContent = ''; return; }
+        if (!state.leadId) {
+            state.leadId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+            save();
+        }
+        const isNew = !state.leadSaved;
+        status.textContent = 'Saving lead…';
+        saveLead(state.leadId, buildLead(), isNew)
+            .then(() => { state.leadSaved = true; save(); status.textContent = 'Lead saved to tracker.'; })
+            .catch(err => { console.error('Lead save failed', err); status.textContent = "Couldn't save to tracker. WhatsApp still has the lead. Tap Send again later to retry."; });
+    }
 
     /* ----- Start over ----- */
     $('restartBtn').addEventListener('click', () => {
@@ -810,6 +883,7 @@ window.NL = { calc, CONFIG, money };
         state = DEFAULTS();
         applyState(); render();
         $('sendError').textContent = '';
+        $('saveStatus').textContent = '';
         form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
         window.scrollTo({ top: 0 });
     });

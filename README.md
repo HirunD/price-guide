@@ -2,12 +2,12 @@
 
 A one-page tool for Nico Labs sales reps. Tick what the business needs, get a rough price to say out loud, then send the lead to Hirun on WhatsApp.
 
-Everything is in one file: `index.html`. No build step, no backend.
+The page is `index.html`. Firebase settings come from `.env` via `firebase-config.js` (see Lead tracking below). No build step for anything else.
 
 ## Put it online (GitHub Pages)
 
 1. Create a new repository on GitHub. It can be public or private (private needs a paid plan for Pages).
-2. Upload `index.html` (and this README) to the root of the `main` branch: **Add file → Upload files → Commit changes**.
+2. Upload `index.html` and `firebase-config.js` (and this README) to the root of the `main` branch: **Add file → Upload files → Commit changes**.
 3. Go to **Settings → Pages**.
 4. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main`, folder `/ (root)`. Click **Save**.
 5. Wait about a minute. The link appears at the top of the Pages screen, like `https://<your-username>.github.io/<repo-name>/`.
@@ -46,6 +46,22 @@ What's in the CONFIG block:
 | `EXTRAS` | Add-ons. `max: 1` is a tick box; `max: 2` shows a number picker (price is per unit). |
 | `COMPLEXITY` | Simple / Normal / Complex multipliers (setup only) and the guide text. |
 | `FEATURES` | Feature names, what the rep says, and which package (`tier`) each one needs. |
+
+## Lead tracking (Firebase Firestore)
+
+When a rep taps **Send**, the lead is also saved to the `leads` collection in Firestore. Sending the same lead again updates the same document (no duplicates). Each lead starts with `status: "new"`. Change it in the Firebase console as the lead progresses.
+
+Setup, once:
+
+1. In the [Firebase console](https://console.firebase.google.com), create a project, then **Build → Firestore Database → Create database** (production mode).
+2. **Firestore → Rules**: paste the contents of `firestore.rules` and **Publish**. Anyone can add or update leads. Nobody can read or delete them from the page.
+3. **Project settings → Your apps → Web (`</>`)**: register an app and copy the config values into `.env`.
+4. Run `node scripts/build-config.mjs`. This writes `firebase-config.js`.
+5. Commit `firebase-config.js` (the page needs it online). `.env` stays local.
+
+Firebase web config values are not secrets: they only identify the project. The rules are what protect the data.
+
+If `FIREBASE_API_KEY` is empty, lead saving is off and the page works as before with WhatsApp only.
 
 ## Check the maths
 
